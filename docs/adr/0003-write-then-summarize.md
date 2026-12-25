@@ -1,6 +1,6 @@
 # 3. Write the deck first, then summarize it
 
-- Status: Accepted
+- Status: Accepted for text files. For cards added straight to Anki, superseded by [ADR 8](0008-ask-before-changing-anki.md)
 - Date: 2026-12-24
 - Requirements: BR-6
 
