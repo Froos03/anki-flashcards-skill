@@ -28,7 +28,7 @@ Run these while nothing answers on port 8765, so that the skill saves a file. Ch
 
 ## AnkiConnect
 
-Use a separate Anki, so that your own cards aren't involved. Your own Anki can stay open unless AnkiConnect is installed in it, because both would use the same port.
+Use a separate Anki, so that your own cards aren't involved. Your own Anki can stay open unless AnkiConnect is installed in it, because both would use the same port. If it is, set another `webBindPort` in the test copy's `addons21/2055492159/config.json`, and test with a copy of `SKILL.md` that uses that port.
 
 1. Install Anki in a virtual environment: `pip install aqt pyqt6 pyqt6-webengine`.
 2. Download AnkiConnect (add-on `2055492159`) and unpack it into `FOLDER/addons21/2055492159`.
@@ -46,3 +46,11 @@ Then test in this order:
    - DNA: your own card is not changed, and the skill mentions it.
 4. **Re-run:** run `biology-repeats.md` again. Nothing is added or updated, and the nuclear envelope card still says prometaphase.
 5. **Fallback:** stop Anki and run any chat. The skill saves a text file.
+
+## README
+
+After changing the installation steps, run them with another folder in place of `$HOME`, and check that:
+
+- the clone has `SKILL.md` at `.claude/skills/anki-flashcards/`
+- the ZIP file holds only `anki-flashcards/SKILL.md`
+- a fresh Claude session with that copy in its project's `.claude/skills/` runs `/anki-flashcards`
