@@ -17,7 +17,8 @@ Include an exchange when the user asked about a concept, fact, reason, process o
 
 Skip:
 
-- small talk, thanks and other filler
+- small talk, thanks and other filler, even when phrased as a question ("do you like biology?")
+- advice about the user's own situation ("should I revise tonight?")
 - requests to do something ("fix this file", "write an email"), unless a concept was also explained; then use only the explanation
 - questions that were never answered
 - details that matter only to this conversation, such as file paths, plans or the user's personal details
@@ -34,7 +35,29 @@ If an answer was corrected later in the conversation, use the corrected version 
 - **Add nothing new.** Use only what the conversation says, even if you know more. If you think an answer in it is wrong, keep it out of the deck and say so in the summary.
 - **Keep the language** the user asked the question in.
 
-## 3. Format the file
+## 3. Merge repeats
+
+Compare every card with the others by meaning, not wording. Two cards are repeats if they test the same knowledge, so that anyone who can answer one can answer the other. This often happens when the user asks again later, asks for a reminder or checks their understanding ("so X is basically Y, right?").
+
+Keep one card for each group of repeats. Use the clearest question, and combine the useful details from the answers as long as the card still covers one idea.
+
+Cards on the same topic that test different things are not repeats. "What is osmosis?" and "How does osmosis differ from diffusion?" are two cards.
+
+## 4. Flag uncertain answers
+
+Start the answer with `⚠ Unverified: ` when the conversation left its correctness in doubt:
+
+- the answer was given as a guess or with doubt ("I think", "I'm not certain", "you should check this")
+- the user or a source disagreed with it, and that was never settled; give both versions without naming people ("Prophase or prometaphase; not settled")
+
+Don't flag an answer when:
+
+- the doubt was settled later in the conversation
+- words like "usually" or "most" are part of the fact itself ("most enzymes are proteins")
+
+Translate "Unverified" into the card's language. The flag reflects doubt in the conversation only; section 2 covers answers that you think are wrong.
+
+## 5. Format the file
 
 Write UTF-8 text. The first two lines are import settings for Anki:
 
@@ -48,12 +71,12 @@ After them, write one card per line: the question, one tab character, the answer
 Inside the question and answer, in this order:
 
 1. Replace `&` with `&amp;`, `<` with `&lt;`, `>` with `&gt;` and `"` with `&quot;`.
-2. Replace each tab with four spaces, and each line break with `<br>`. In code, write each indenting space as `&nbsp;`, because Anki collapses ordinary ones.
+2. Replace each tab with four spaces, and each line break with `<br>`. In code, write each indenting space as `&nbsp;`, including those that replaced a tab, because Anki collapses ordinary ones.
 3. If the question starts with `#`, write that character as `&#35;`. Otherwise Anki ignores the line as a comment.
 
 Use no Markdown, because Anki shows it as plain symbols.
 
-## 4. Save the file
+## 6. Save the file
 
 Save it in the current folder as `anki-<topic>-<YYYY-MM-DD>.txt`, where `<topic>` is one to three lowercase words joined by hyphens, covering the main subjects. If that name is taken, add `-2`, `-3` and so on. Never overwrite an existing file.
 
@@ -61,13 +84,15 @@ If you can't write files here, give the full contents in a code block and tell t
 
 If no exchange qualifies, write no file and say why.
 
-## 5. Summarize
+## 7. Summarize
 
 Tell the user:
 
 - where the file is and how many cards it has
 - the cards, as a readable list without the HTML codes
 - what you skipped, in a line or two, and any answer where you used a later correction
+- which questions you merged as repeats, if any
+- which cards are flagged ⚠ and why, if any, with a suggestion to check them before studying
 - how to import it: in Anki, choose **File > Import**, select the file, check that the first field maps to Front and the second to Back, then import (needs Anki 2.1.54 or later)
 
 ## Example

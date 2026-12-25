@@ -2,6 +2,8 @@
 
 The product is `SKILL.md`: instructions Claude follows to turn a conversation into Anki cards. Work through the milestones in `README.md` in order, and don't start the next one until the current one works.
 
+After changing `SKILL.md`, test it as described in `tests/README.md`.
+
 ## Keep the records current
 
 As part of any change:
