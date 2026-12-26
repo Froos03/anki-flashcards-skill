@@ -21,6 +21,7 @@ Status is one of: Planned, In progress, Done, Dropped. IDs are never reused.
 | BR-13 | The skill can make cloze (fill-in-the-blank) cards and cards with formatted code. | 5 | Planned |
 | BR-14 | Cards can be added straight to Anki, with no file to import. | 3 | Done |
 | BR-15 | Nothing in Anki changes without the user's approval. The skill never deletes cards or edits ones it didn't make. | 3 | Done |
+| BR-16 | The skill works in other AI apps that support the Agent Skills standard, such as Gemini and Codex. | Later | Planned |
 
 ## Changes
 
@@ -30,3 +31,4 @@ Status is one of: Planned, In progress, Done, Dropped. IDs are never reused.
 - 2026-12-26: Added BR-14 and BR-15. BR-9 moved to later, and BR-6 now covers only saved files ([ADR 7](adr/0007-add-cards-through-ankiconnect.md), [ADR 8](adr/0008-ask-before-changing-anki.md)).
 - 2026-12-26: BR-10, BR-11, BR-14 and BR-15 done. Tested with AnkiConnect in a separate Anki 25.09. BR-11 needs AnkiConnect: an imported file leaves existing cards as they are.
 - 2026-12-26: BR-12 in progress. The README covers installing and using the skill ([ADR 9](adr/0009-install-by-cloning.md)). Its Claude Code steps were tested with a fresh copy and a separate Anki. Still to do before it is done: make the repository readable by others, since it is private, and try the upload to the Claude app.
+- 2026-12-26: Added BR-16. It comes after BR-12, so that the installation steps are written once, for a public repository.
