@@ -76,6 +76,8 @@ Inside the question and answer, in this order:
 
 Use no Markdown, because Anki shows it as plain symbols.
 
+Write mathematical formulas as LaTeX between `\(` and `\)`, which Anki displays as proper maths: `\(x^2\)`, not `$x^2$`, `x^2` or `x²`. Use `\[` and `\]` for a formula that needs its own line. The replacements above apply inside formulas too, so `<` is still `&lt;`. Ordinary numbers, dates, prices and percentages are not formulas.
+
 ## 6. Save the file
 
 Save it in the current folder as `anki-<topic>-<YYYY-MM-DD>.txt`, where `<topic>` is one to three lowercase words joined by hyphens, covering the main subjects. If that name is taken, add `-2`, `-3` and so on. Never overwrite an existing file.

@@ -6,7 +6,7 @@ Status is one of: Planned, In progress, Done, Dropped. IDs are never reused.
 
 | ID | Requirement | Milestone | Status |
 |---|---|---|---|
-| BR-1 | It works for anyone learning any subject by chatting with Claude. | All | In progress |
+| BR-1 | It works for anyone learning any subject by chatting with Claude. | All | Done |
 | BR-2 | Only genuine explanations of a concept become cards. Small talk and task requests don't. | 1 | Done |
 | BR-3 | Each card makes sense without the conversation and tests one idea. | 1 | Done |
 | BR-4 | Cards add no facts that weren't in the conversation. | 1 | Done |
@@ -25,3 +25,4 @@ Status is one of: Planned, In progress, Done, Dropped. IDs are never reused.
 - 2026-12-24: First version, BR-1 to BR-13.
 - 2026-12-24: BR-2 to BR-6 done. Tested on two sample conversations, and both decks imported into Anki correctly.
 - 2026-12-26: BR-7 and BR-8 done. Tested on the sample conversations in `tests/`.
+- 2026-12-26: BR-1 done. Tested on added conversations about Spanish, history, maths and economics (in French), as well as the earlier ones. The maths one showed that formulas needed a rule ([ADR 7](adr/0007-write-formulas-as-mathjax.md)).

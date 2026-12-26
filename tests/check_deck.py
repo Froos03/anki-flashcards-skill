@@ -34,6 +34,11 @@ def problems(path):
         rest = line.replace("<br>", "")
         if re.search(r'[<>"]', rest) or re.search(r"&(?!(amp|lt|gt|quot|nbsp|#35);)", rest):
             found.append(f"line {number}: unescaped special character")
+        if re.search(r"\$\$|\$[^$]*(\\[A-Za-z]|\^)[^$]*\$", line):
+            found.append(f"line {number}: formula in $ signs, which Anki doesn't display as maths")
+        for start, end in ((r"\(", r"\)"), (r"\[", r"\]")):
+            if any(f.count(start) != f.count(end) for f in fields):
+                found.append(f"line {number}: {start} and {end} don't match")
         question = " ".join(html.unescape(fields[0]).lower().split())
         if question in seen:
             found.append(f"line {number}: same question as line {seen[question]}")
